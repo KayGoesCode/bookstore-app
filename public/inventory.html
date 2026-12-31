@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inventory | Bookstore Manager</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <span class="brand">📚 Bookstore Manager</span>
+    <a href="index.html">Home</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="customers.html">Customers</a>
+    <a href="orders.html">Orders</a>
+    <a href="reports.html">Reports</a>
+  </nav>
+
+  <div class="container">
+    <h1>Inventory</h1>
+
+    <div class="card">
+      <h3 style="margin-bottom: 12px;">Add New Book</h3>
+      <form id="bookForm">
+        <div class="form-row">
+          <input type="text" id="title" placeholder="Title" required />
+          <input type="text" id="author" placeholder="Author" required />
+          <input type="text" id="isbn" placeholder="ISBN" required />
+        </div>
+        <div class="form-row">
+          <input type="text" id="category" placeholder="Category (optional)" />
+          <input type="number" id="price" placeholder="Price (₹)" required min="0" />
+          <input type="number" id="stock" placeholder="Stock Quantity" required min="0" />
+        </div>
+        <button type="submit">Add Book</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="form-row">
+        <input type="text" id="searchBox" placeholder="Search by title or author..." />
+        <button onclick="loadBooks()" class="secondary">Search</button>
+        <button onclick="document.getElementById('searchBox').value=''; loadBooks();" class="secondary">Clear</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/inventory.js"></script>
+</body>
+</html>

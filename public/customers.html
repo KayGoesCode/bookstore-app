@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Customers | Bookstore Manager</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <span class="brand">📚 Bookstore Manager</span>
+    <a href="index.html">Home</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="customers.html">Customers</a>
+    <a href="orders.html">Orders</a>
+    <a href="reports.html">Reports</a>
+  </nav>
+
+  <div class="container">
+    <h1>Customers</h1>
+
+    <div class="card">
+      <h3 style="margin-bottom: 12px;">Add New Customer</h3>
+      <form id="customerForm">
+        <div class="form-row">
+          <input type="text" id="name" placeholder="Full Name" required />
+          <input type="email" id="email" placeholder="Email" required />
+        </div>
+        <div class="form-row">
+          <input type="text" id="phone" placeholder="Phone Number" required />
+          <input type="text" id="address" placeholder="Address (optional)" />
+        </div>
+        <button type="submit">Add Customer</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="customerTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/customers.js"></script>
+</body>
+</html>

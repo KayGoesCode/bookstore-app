@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Orders | Bookstore Manager</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <span class="brand">📚 Bookstore Manager</span>
+    <a href="index.html">Home</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="customers.html">Customers</a>
+    <a href="orders.html">Orders</a>
+    <a href="reports.html">Reports</a>
+  </nav>
+
+  <div class="container">
+    <h1>Orders</h1>
+
+    <div class="card">
+      <h3 style="margin-bottom: 12px;">Place New Order</h3>
+
+      <div class="form-row">
+        <select id="customerSelect" required>
+          <option value="">Select Customer</option>
+        </select>
+      </div>
+
+      <div id="itemsList"></div>
+
+      <div class="form-row">
+        <select id="bookSelect">
+          <option value="">Select Book</option>
+        </select>
+        <input type="number" id="qtyInput" placeholder="Quantity" min="1" value="1" style="max-width: 100px;" />
+        <button type="button" class="secondary" onclick="addItem()">+ Add Item</button>
+      </div>
+
+      <br />
+      <button type="button" onclick="placeOrder()">Place Order</button>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Payment</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="orderTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/orders.js"></script>
+</body>
+</html>
